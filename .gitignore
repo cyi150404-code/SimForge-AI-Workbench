@@ -1,0 +1,132 @@
+# Python
+*.py[cod]
+*$py.class
+*.so
+__pycache__/
+*.pyc
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Electron
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+out/
+dist-electron/
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+*.bak
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Application specific
+.simforge/
+config.json
+*.db
+*.sqlite
+*.sqlite3
+
+# Compiled executables (不上传打包后的应用)
+*.exe
+*.app
+*.dmg
+*.deb
+*.rpm
+SimForge.exe
+SimForge
+
+# Large binary files
+*.pak
+*.bin
+*.dat
+*.dll
+*.dylib
+*.so
+*.asar
+icudtl.dat
+snapshot_blob.bin
+v8_context_snapshot.bin
+chrome_*.pak
+resources.pak
+
+# Runtime environment (不上传 Python 运行时)
+runtime/
+resources/runtime/
+
+# Build artifacts
+*.html.bak
+LICENSES.chromium.html
+
+# Test files
+test_*.py
+*_test.py
+tests/__pycache__/
+
+# Coverage
+.coverage
+htmlcov/
+*.cover
+
+# Documentation build
+docs/_build/
+site/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt

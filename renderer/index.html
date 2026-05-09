@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimForge V16 — AI 仿真助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1 class="logo">SimForge</h1>
+      <span class="version">V16.0</span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="chat">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>对话</span>
+      </button>
+
+      <button class="nav-item" data-view="knowledge">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>知识库</span>
+      </button>
+
+      <button class="nav-item" data-view="settings">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v6m0 6v6m9-9h-6m-6 0H3"/>
+        </svg>
+        <span>设置</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-secondary" id="btn-new-chat">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        新对话
+      </button>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="main-content">
+    <!-- 对话视图 -->
+    <div class="view active" id="view-chat">
+      <div class="chat-container">
+        <div class="messages" id="messages">
+          <div class="welcome-message">
+            <h2>欢迎使用 SimForge V16</h2>
+            <p>我是您的 AI 仿真助手，可以帮助您：</p>
+            <ul>
+              <li>编写 PyFluent 自动化脚本</li>
+              <li>解答 ANSYS Fluent 使用问题</li>
+              <li>分析仿真结果和优化参数</li>
+              <li>学习 CFD 仿真最佳实践</li>
+            </ul>
+            <p class="tip">💡 提示：在「知识库」中添加您的仿真经验文档，需要时告诉我去查找即可</p>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <div class="input-wrapper">
+            <textarea
+              id="user-input"
+              placeholder="输入您的问题或需求..."
+              rows="1"
+            ></textarea>
+            <button class="btn-send" id="btn-send" disabled>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+          <div class="input-footer">
+            <span class="char-count" id="char-count">0 / 4000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 知识库视图 -->
+    <div class="view" id="view-knowledge">
+      <div class="knowledge-container">
+        <div class="knowledge-header">
+          <h2>知识库</h2>
+          <div class="knowledge-tabs">
+            <button class="tab-btn active" data-tab="personal">个人知识库</button>
+            <button class="tab-btn" data-tab="public">公共知识库</button>
+          </div>
+        </div>
+
+        <!-- 个人知识库 -->
+        <div class="knowledge-tab-content active" id="tab-personal">
+          <div class="knowledge-toolbar">
+            <button class="btn-primary" id="btn-select-kb">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              选择知识库文件夹
+            </button>
+            <span class="kb-path" id="kb-path">未选择</span>
+          </div>
+
+          <div class="knowledge-list" id="personal-kb-list">
+            <div class="empty-state">
+              <p>请选择一个文件夹作为您的知识库</p>
+              <p class="tip">支持 .md、.txt、.pdf 等格式的文档</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 公共知识库 -->
+        <div class="knowledge-tab-content" id="tab-public">
+          <div class="knowledge-list" id="public-kb-list">
+            <div class="empty-state">
+              <p>公共知识库功能即将推出</p>
+              <p class="tip">将提供 ANSYS、PyFluent、CFD 等领域的精选教程和案例</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 文档查看器 -->
+        <div class="document-viewer" id="doc-viewer" style="display: none;">
+          <div class="doc-header">
+            <button class="btn-back" id="btn-back">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+              </svg>
+              返回
+            </button>
+            <h3 id="doc-title"></h3>
+          </div>
+          <div class="doc-content" id="doc-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 设置视图 -->
+    <div class="view" id="view-settings">
+      <div class="settings-container">
+        <h2>设置</h2>
+
+        <section class="settings-section">
+          <h3>API 配置</h3>
+          <div class="form-group">
+            <label for="api-provider">API 提供商</label>
+            <select id="api-provider" class="form-control">
+              <option value="anthropic">Anthropic Claude</option>
+              <option value="openai">OpenAI</option>
+              <option value="azure">Azure OpenAI</option>
+              <option value="custom">自定义</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="api-key">API Key</label>
+            <input type="password" id="api-key" class="form-control" placeholder="sk-...">
+          </div>
+
+          <div class="form-group">
+            <label for="api-base-url">Base URL（可选）</label>
+            <input type="text" id="api-base-url" class="form-control" placeholder="https://api.anthropic.com">
+          </div>
+
+          <div class="form-group">
+            <label for="api-model">模型</label>
+            <input type="text" id="api-model" class="form-control" placeholder="claude-3-5-sonnet-20241022">
+          </div>
+
+          <button class="btn-primary" id="btn-save-api">保存配置</button>
+          <button class="btn-secondary" id="btn-test-api">测试连接</button>
+        </section>
+
+        <section class="settings-section">
+          <h3>关于</h3>
+          <p><strong>SimForge V16</strong></p>
+          <p>版本：16.0.0</p>
+          <p>AI 驱动的仿真自动化助手</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

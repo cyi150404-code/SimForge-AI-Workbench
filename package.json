@@ -1,0 +1,11 @@
+{
+  "name": "simforge",
+  "version": "16.0.0",
+  "description": "SimForge - AI 仿真助手",
+  "main": "main.js",
+  "author": "SimForge Team",
+  "license": "MIT",
+  "dependencies": {
+    "electron-store": "^8.1.0"
+  }
+}
