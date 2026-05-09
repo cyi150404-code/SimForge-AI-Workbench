@@ -62,7 +62,7 @@ SimForge 是一个面向 **Fluent、COMSOL 等工业仿真软件** 的本地优�
 
 ---
 
-### ⭐ 核心功能
+###  核心功能
 
 #### 1. 智能对话工作区
 - ✅ 自然语言输入仿真需求
@@ -95,21 +95,21 @@ SimForge 是一个面向 **Fluent、COMSOL 等工业仿真软件** 的本地优�
 
 ---
 
-### 🔬 技术亮点
+###  技术亮点
 
-#### 1. 环境发现技术 ⭐⭐⭐⭐⭐
+#### 1. 环境发现技术 
 通过注册表扫描、环境变量读取、预设目录遍历等方式，自动检测仿真软件安装状态，解决了现有 AI 工具缺乏本机环境感知的问题。
 
-#### 2. 任务结构化处理 ⭐⭐⭐⭐⭐
+#### 2. 任务结构化处理 
 将用户自然语言输入转换为包含几何参数、网格参数、边界条件等字段的结构化任务对象，提高了仿真任务描述的规范性。
 
-#### 3. 资料库增强技术 ⭐⭐⭐⭐
+#### 3. 资料库增强技术 
 通过案例库、提示词库、技能库的检索与增强，将历史经验与当前任务结合，提高了 AI 输出的针对性和可执行性。
 
-#### 4. 执行路径路由 ⭐⭐⭐⭐⭐
+#### 4. 执行路径路由 
 在对话规划路径与本地执行路径之间智能切换，缩短了从需求描述到仿真执行的处理链路。
 
-#### 5. 本地优先架构 ⭐⭐⭐⭐
+#### 5. 本地优先架构 
 环境检测、任务执行、结果保存均在本机完成，外部 AI 接口由用户自行配置，提高了工业场景下的数据可控性和隐私安全性。
 
 ---
@@ -310,19 +310,19 @@ SimForge is a local-first AI workbench for **industrial simulation software** su
 
 ### 🔬 Technical Highlights
 
-#### 1. Environment Discovery Technology ⭐⭐⭐⭐⭐
+#### 1. Environment Discovery Technology 
 Automatically detects simulation software installation status through registry scanning, environment variable reading, and preset directory traversal, solving the problem of existing AI tools lacking local environment awareness.
 
-#### 2. Task Structuring Processing ⭐⭐⭐⭐⭐
+#### 2. Task Structuring Processing 
 Converts user natural language input into structured task objects containing geometry parameters, mesh parameters, boundary conditions, and other fields, improving the standardization of simulation task descriptions.
 
-#### 3. Knowledge Base Enhancement ⭐⭐⭐⭐
+#### 3. Knowledge Base Enhancement 
 Through retrieval and enhancement of case libraries, prompt libraries, and skill libraries, combines historical experience with current tasks, improving the targeting and executability of AI outputs.
 
-#### 4. Execution Path Routing ⭐⭐⭐⭐⭐
+#### 4. Execution Path Routing
 Intelligently switches between dialogue planning path and local execution path, shortening the processing chain from requirement description to simulation execution.
 
-#### 5. Local-First Architecture ⭐⭐⭐⭐
+#### 5. Local-First Architecture 
 Environment detection, task execution, and result saving are all completed locally. External AI interfaces are configured by users themselves, improving data controllability and privacy security in industrial scenarios.
 
 ---
